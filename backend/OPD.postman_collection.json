@@ -1,0 +1,103 @@
+{
+  "info": {
+    "name": "OPD local simulation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Check initial capacity",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/slots/D1-09/status"
+      }
+    },
+    {
+      "name": "Book online",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/tokens",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": \"P1\",\n  \"slot_id\": \"D1-09\",\n  \"source\": \"ONLINE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Reduce capacity to one",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/doctor/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot_id\": \"D1-09\",\n  \"status\": \"DELAYED\",\n  \"delay_minutes\": 135\n}"
+        }
+      }
+    },
+    {
+      "name": "Book emergency",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/tokens",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient_id\": \"P2\",\n  \"slot_id\": \"D1-09\",\n  \"source\": \"EMERGENCY\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Check preemption",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/slots/D1-09/status"
+      }
+    },
+    {
+      "name": "Mark doctor absent",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/doctor/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot_id\": \"D1-09\",\n  \"status\": \"ABSENT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Check reassignment",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/slots/D2-09/status"
+      }
+    }
+  ]
+}
